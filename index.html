@@ -67,7 +67,7 @@
 <div class="section-title"><h2>Einstellungen</h2></div>
 <section class="panel"><h2>Bankroll & Limits</h2><label for="starting">Startbankroll (€)</label><input id="starting" inputmode="decimal" placeholder="0,00"><label for="monthly">Monatliches Verlustlimit (€)</label><input id="monthly" inputmode="decimal" placeholder="0,00"><button id="saveSettings" class="primary wide">Speichern</button></section>
 <section class="panel"><h2>Datensicherung</h2><p id="backupStatus" class="sub"></p><div class="stack"><button id="exportJson" class="secondary">JSON-Backup speichern</button><button id="exportCsv" class="secondary">CSV exportieren</button><button id="importBtn" class="secondary">JSON-Backup laden</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden"><p class="sub">Daten werden lokal in diesem Browser gespeichert. Beim Löschen von Browserdaten können Einträge verloren gehen.</p></section>
-<section class="panel"><h2>Über die App</h2><p class="sub">Version 3.0 · Screenshot-Texterkennung benötigt beim ersten Laden eine Internetverbindung. Bilder werden nicht an einen Wettanbieter oder KI-Dienst übertragen. Die OCR-Bibliothek und Sprachmodelle werden extern geladen.</p><p class="sub">Die App dokumentiert Einträge und platziert keine Wetten. Wenn Verluste dich belasten, findest du Hilfe auf <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a>.</p></section>
+<section class="panel"><h2>Über die App</h2><p class="sub">Version 3.1 · Screenshot-Texterkennung benötigt beim ersten Laden eine Internetverbindung. Bilder werden nicht an einen Wettanbieter oder KI-Dienst übertragen. Die OCR-Bibliothek und Sprachmodelle werden extern geladen.</p><p class="sub">Die App dokumentiert Einträge und platziert keine Wetten. Wenn Verluste dich belasten, findest du Hilfe auf <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a>.</p></section>
 </section>
 </main>
 <nav class="nav" aria-label="Hauptnavigation">
@@ -77,6 +77,25 @@
 <button data-page="stats"><span>▥</span>Statistik</button>
 <button data-page="settings"><span>⚙</span>Einstellungen</button>
 </nav>
+<dialog id="quickDialog" class="quick-dialog" aria-labelledby="quickHeading">
+<div class="sheet-inner">
+<div class="sheet-grip" aria-hidden="true"></div>
+<div class="panel-head"><h2 id="quickHeading">Ergebnis ändern</h2><button id="quickClose" class="iconBtn" type="button" aria-label="Schließen">×</button></div>
+<p id="quickName" class="quick-name"></p>
+<div id="quickOptions" class="quick-options" aria-label="Neuer Status">
+<button type="button" data-quick="won" class="quick-choice won"><span class="quick-symbol">✓</span><span>Gewonnen</span><span class="quick-check">✓</span></button>
+<button type="button" data-quick="lost" class="quick-choice lost"><span class="quick-symbol">×</span><span>Verloren</span><span class="quick-check">✓</span></button>
+<button type="button" data-quick="open" class="quick-choice open"><span class="quick-symbol">◷</span><span>Offen</span><span class="quick-check">✓</span></button>
+<button type="button" data-quick="cashout" class="quick-choice cashout"><span class="quick-symbol">€</span><span>Cash-out</span><span class="quick-check">✓</span></button>
+<button type="button" data-quick="void" class="quick-choice void"><span class="quick-symbol">↶</span><span>Annulliert</span><span class="quick-check">✓</span></button>
+</div>
+<form id="quickCashoutForm" class="hidden">
+<label for="quickPayout">Tatsächliche Auszahlung (€)</label>
+<input id="quickPayout" inputmode="decimal" placeholder="Betrag inkl. Einsatz" required>
+<p id="quickError" class="sub warning" role="status"></p>
+<div class="quick-form-actions"><button type="button" id="quickBack" class="secondary">Zurück</button><button type="submit" class="primary">Cash-out speichern</button></div>
+</form>
+</div></dialog>
 <div id="toast" class="hidden" aria-live="polite"></div>
 <script src="./ocr-parser.js"></script><script src="./app.js"></script>
 </body></html>

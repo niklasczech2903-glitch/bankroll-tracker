@@ -29,7 +29,7 @@ function entry(b,full){const row=document.createElement('div');row.className='en
 const meta=document.createElement('div');meta.className='entry-meta';meta.textContent=[b.provider,b.selection,b.market].filter(Boolean).join(' · ');if(meta.textContent)left.append(meta);
 const info=document.createElement('div');info.className='entry-meta';info.textContent=[dateLabel(stamp(b.createdAt)),eur(b.stake),'Quote '+Number(b.odds).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})].join(' · ');left.append(info);
 const side=document.createElement('div');side.className='entry-side';const result=document.createElement('strong');result.textContent=settled(b)?signed(pnl(b)):'–';if(settled(b))result.className=pnl(b)>0?'good':pnl(b)<0?'bad':'';side.append(result);
-const label=document.createElement('span');label.className='status '+b.result;label.textContent=statusOf(b);side.append(label);
+const label=document.createElement(full?'button':'span');label.className='status '+b.result+(full?' quick-status':'');label.textContent=statusOf(b)+(full?' ⌄':'');if(full){label.type='button';label.setAttribute('aria-label','Ergebnis ändern: '+statusOf(b)+' – '+b.name);label.setAttribute('aria-haspopup','dialog');label.addEventListener('click',()=>openQuickStatus(b.id));}side.append(label);
 if(full){const actions=document.createElement('div');actions.className='entry-actions';const edit=document.createElement('button');edit.type='button';edit.textContent='Bearbeiten';edit.addEventListener('click',()=>editBet(b));const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Löschen';del.addEventListener('click',()=>{if(confirm('Diesen Eintrag löschen?')){db.bets=db.bets.filter(x=>x.id!==b.id);save();render();toast('Eintrag gelöscht');}});actions.append(edit,del);side.append(actions);}
 row.append(left,side);return row;}
 function fillEntries(el,items,full){el.replaceChildren();if(!items.length){const e=document.createElement('div');e.className='empty';e.textContent='Keine Einträge vorhanden.';el.append(e);return;}items.forEach(b=>el.append(entry(b,full)));}
@@ -79,5 +79,49 @@ try{const T=await loadOCR();if(!worker){worker=await T.createWorker(['deu','eng'
 const result=await worker.recognize(file);const txt=result?.data?.text?.trim()||'';$('ocrText').value=txt;$('ocrDetails').classList.remove('hidden');if(!txt)throw Error('Kein Text erkannt');applyOCR(txt);$('ocrBar').style.width='100%';
 }catch(err){console.error(err);setText('ocrMessage','Texterkennung nicht verfügbar. Internetverbindung prüfen oder Angaben manuell erfassen.');$('ocrDetails').classList.remove('hidden');if(worker){try{await worker.terminate();}catch{}worker=null;}}
 finally{ocrBusy=false;$('chooseScreenshot').disabled=false;$('saveBet').disabled=false;$('ocrProgress').classList.add('hidden');e.target.value='';}});
+// Quick status: use the same local dataset and exact payout calculation.
+let quickId=null;
+const quickDialog=$('quickDialog');
+function openQuickStatus(id){
+ const b=db.bets.find(x=>x.id===id);if(!b)return;
+ quickId=id;
+ $('quickName').textContent=[b.name,b.selection,b.market].filter(Boolean).join(' · ');
+ $('quickOptions').classList.remove('hidden');
+ $('quickCashoutForm').classList.add('hidden');
+ $('quickPayout').value='';
+ $('quickError').textContent='';
+ document.querySelectorAll('[data-quick]').forEach(btn=>{const selected=btn.dataset.quick===b.result;btn.classList.toggle('selected',selected);btn.setAttribute('aria-pressed',String(selected));});
+ quickDialog.showModal();
+}
+function closeQuickStatus(){quickId=null;if(quickDialog.open)quickDialog.close();}
+function updateQuickStatus(next,cashPayout=null){
+ const b=db.bets.find(x=>x.id===quickId);
+ if(!b||!Object.hasOwn(RESULTS,next))return false;
+ if(next==='cashout'&&(!Number.isFinite(cashPayout)||cashPayout<0))return false;
+ if(b.result===next&&next!=='cashout'){closeQuickStatus();return true;}
+ const replacement={...b,result:next,actualPayout:next==='cashout'?cashPayout:null,settledAt:next==='open'?null:(b.result!=='open'&&b.settledAt?b.settledAt:Date.now())};
+ const previous=db.bets;
+ db.bets=db.bets.map(x=>x.id===b.id?replacement:x);
+ if(!save()){db.bets=previous;return false;}
+ const scroll=window.scrollY;
+ closeQuickStatus();
+ render();
+ window.scrollTo(0,scroll);
+ toast('Ergebnis: '+RESULTS[next]);
+ return true;
+}
+document.querySelectorAll('[data-quick]').forEach(btn=>btn.addEventListener('click',()=>{
+ const next=btn.dataset.quick;
+ const b=db.bets.find(x=>x.id===quickId);if(!b)return;
+ if(next==='cashout'){
+  $('quickOptions').classList.add('hidden');$('quickCashoutForm').classList.remove('hidden');$('quickError').textContent='';
+  $('quickPayout').value=b.result==='cashout'?fmt(b.actualPayout):'';$('quickPayout').focus();
+ }else updateQuickStatus(next);
+}));
+$('quickClose').onclick=closeQuickStatus;
+$('quickBack').onclick=()=>{$('quickCashoutForm').classList.add('hidden');$('quickOptions').classList.remove('hidden');$('quickError').textContent='';};
+$('quickCashoutForm').addEventListener('submit',e=>{e.preventDefault();const n=num($('quickPayout').value);if(n===null||!Number.isFinite(n)||n<0){$('quickError').textContent='Bitte einen gültigen Auszahlungsbetrag eingeben.';return;}updateQuickStatus('cashout',n);});
+quickDialog.addEventListener('cancel',e=>{e.preventDefault();closeQuickStatus();});
+quickDialog.addEventListener('click',e=>{if(e.target===quickDialog){const r=quickDialog.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)closeQuickStatus();}});
 resetForm();render();
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));

@@ -1,4 +1,4 @@
-PnL Tracker Pro 3.0
+PnL Tracker Pro 3.1
 ==================
 
 Installation (GitHub Pages, bestehendes Repository bankroll-tracker)
@@ -26,3 +26,12 @@ Screenshot-Import:
 - Bei gewonnenen Wetten wird eine eingetragene tatsächliche Auszahlung
   bevorzugt, danach die mögliche Auszahlung (jeweils abzüglich Einsatz bei P/L).
 - Die App dient zur Dokumentation und platziert keine Wetten.
+
+Schnelländerung (3.1):
+- Im Verlauf auf den Status (z. B. „Offen ⌄“) tippen.
+- Gewonnen, Verloren, Offen oder Annulliert direkt auswählen.
+- Bei Cash-out tatsächliche Auszahlung eingeben und speichern.
+- Beim Wechsel zwischen abgeschlossenen Status bleibt das bisherige
+  Abrechnungsdatum erhalten. Beim erneuten Öffnen wird dieses zurückgesetzt.
+- Die Gewinnberechnung verwendet weiterhin die gespeicherte mögliche
+  Auszahlung. Individuell abweichende Auszahlung über Bearbeiten eingeben.
