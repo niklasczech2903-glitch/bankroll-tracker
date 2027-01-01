@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Bankroll & P/L Tracker",
-  "short_name": "Bankroll",
-  "description": "Privater Offline-Tracker für Sportwetten mit JSON-Backup",
+  "name": "PnL Tracker Pro",
+  "short_name": "PnL Tracker",
+  "description": "Privater PnL Tracker mit lokalem Speicher und Screenshot-Erkennung",
   "lang": "de-DE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10121a",
-  "theme_color": "#10121a",
+  "background_color": "#0e1516",
+  "theme_color": "#101616",
   "icons": [
     {
       "src": "icons/icon-192.png",
