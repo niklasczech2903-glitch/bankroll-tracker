@@ -1,4 +1,4 @@
-PnL Tracker Pro 3.1
+PnL Tracker Pro 3.2
 ==================
 
 Installation (GitHub Pages, bestehendes Repository bankroll-tracker)
@@ -35,3 +35,34 @@ Schnelländerung (3.1):
   Abrechnungsdatum erhalten. Beim erneuten Öffnen wird dieses zurückgesetzt.
 - Die Gewinnberechnung verwendet weiterhin die gespeicherte mögliche
   Auszahlung. Individuell abweichende Auszahlung über Bearbeiten eingeben.
+
+Neu in Version 3.2
+-------------------
+Kalender: Die Schaltfläche im Dashboard öffnet eine Monatsansicht. Ein
+Tagesfeld zeigt abgeschlossene Nettoergebnisse nach Abrechnungsdatum;
+offene Einträge erscheinen am Erfassungsdatum. Antippen zeigt Tagesdetails.
+Abrechnungsdatum kann bei abgeschlossenen Einträgen über Bearbeiten korrigiert
+werden. Beträge in der Tagesübersicht sind exakt; sehr große Kalenderbeträge
+werden aus Platzgründen mit k (Tausend Euro) abgekürzt.
+
+Mehrfach-Import: Erfassen > Screenshot(s) auswählen. Bis zu 20 Bilder
+(pro Datei ein Wettschein) in einer Auswahl. Die Texterkennung läuft
+nacheinander. Angaben zu jedem Screenshot prüfen, ggf. korrigieren,
+„Eintrag als geprüft markieren“ antippen oder Screenshot überspringen.
+Erst wenn alle Bilder geprüft oder übersprungen sind, lässt sich die
+gesamte Auswahl mit „Geprüfte Einträge speichern“ sichern. Vor dem
+Speichern wird bei möglichen Duplikaten nachgefragt. Nicht gespeicherte
+Entwürfe bleiben während der laufenden Sitzung erhalten, nicht nach Neuladen.
+
+Rückgängig: Nach Änderungen und Speichern, Löschen oder Sammelimport
+erscheint eine Aktion zum Rückgängigmachen in der Meldung und im Verlauf
+bzw. Kalender. Die jeweils letzte Änderung der Einträge lässt sich
+während derselben App-Sitzung vollständig rückgängig machen. Eine neue
+Änderung ersetzt die vorherige Rückgängig-Möglichkeit.
+
+Tests: Mobile Chromium-Tests (390px), bestehende lokale Daten, Kalender
+inkl. Schaltjahr, Statuswechsel, Bearbeiten, Löschen, Rückgängig,
+Einzelerkennung und Mehrfachimport mit Prüfen, Überspringen, Korrekturen,
+Duplikaterkennung und Abbruch. Zusätzlich echte Tesseract.js-Erkennung
+zweier synthetischer Testbilder mit lokal bereitgestellten Bibliotheken
+und Sprachmodellen. iPhone/Safari und Live-CDN nicht direkt getestet.

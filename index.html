@@ -19,26 +19,47 @@
 <div class="metric"><span>Abgeschlossen</span><strong id="settledCount">–</strong></div>
 <div class="metric"><span>Nettoverlust diesen Monat</span><strong id="monthLoss">–</strong></div>
 </div>
+<button type="button" class="calendar-launch" data-page="calendar"><span class="cal-launch-mark" aria-hidden="true">▦</span><span class="cal-launch-text"><strong>Gewinn- / Verlustkalender</strong><small>Monats- und Tagesübersicht</small></span><span class="cal-launch-arrow" aria-hidden="true">›</span></button>
 <section class="panel"><div class="panel-head"><h2>Gewinn- / Verlustverlauf</h2><span class="sub" id="chartLabel"></span></div><canvas id="chart" role="img" aria-label="Kumulierte Nettoergebnisse im ausgewählten Zeitraum"></canvas><div class="sub" id="chartCaption"></div></section>
 <section class="panel" id="limitPanel"><div class="panel-head"><h2>Monatliches Verlustlimit</h2><button class="text-btn" data-page="settings">Ändern</button></div><div id="limitText"></div><div class="track"><div id="limitBar"></div></div><div class="sub" id="limitMessage"></div></section>
 <section class="panel"><div class="panel-head"><h2>Letzte Einträge</h2><button class="text-btn" data-page="bets">Alle ansehen</button></div><div id="recent"></div></section>
 </section>
 <section class="page hidden" id="bets">
-<div class="section-title"><h2>Wettverlauf</h2><button class="primary compact" data-page="add">+ Eintrag</button></div>
+<div class="section-title"><h2>Wettverlauf</h2><div class="title-actions"><button class="secondary compact undo-button hidden" id="undoBtn" type="button">↶ Rückgängig</button><button class="primary compact" data-page="add">+ Eintrag</button></div></div>
 <input id="search" type="search" placeholder="Spiel, Wettmarkt oder Anbieter suchen" aria-label="Einträge suchen">
 <div class="periods scroll" id="filters"><button class="active" data-filter="all">Alle</button><button data-filter="open">Offen</button><button data-filter="won">Gewonnen</button><button data-filter="lost">Verloren</button><button data-filter="cashout">Cash-out</button><button data-filter="void">Annulliert</button></div>
 <div class="sub" id="listCount"></div><div class="panel list-panel" id="entries"></div>
 </section>
+<section class="page hidden" id="calendar">
+<div class="section-title"><h2>Kalender</h2><div class="title-actions"><button class="secondary compact undo-button hidden" id="undoCalendarBtn" type="button">↶ Rückgängig</button><button class="text-btn" data-page="dashboard">‹ Übersicht</button></div></div>
+<section class="panel calendar-panel">
+<div class="calendar-head"><button type="button" id="calPrev" class="secondary calendar-arrow" aria-label="Vorheriger Monat">‹</button><h2 id="calMonth"></h2><button type="button" id="calNext" class="secondary calendar-arrow" aria-label="Nächster Monat">›</button></div>
+<div class="calendar-summary"><div><span class="sub">Nettoergebnis</span><strong id="calTotal"></strong></div><div class="cal-summary-right"><span class="sub" id="calCount"></span><button type="button" class="text-btn" id="calToday">Heute</button></div></div>
+<div class="calendar-weekdays" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+<div class="calendar-grid" id="calGrid" aria-label="Kalendertage"></div>
+<div class="cal-legend"><span><i class="pos"></i>Gewinn</span><span><i class="neg"></i>Verlust</span><span><i class="open"></i>Offen</span><span><i class="neutral"></i>Ausgeglichen</span></div>
+<p class="sub cal-note">Tagesbeträge in €. Ergebnisse zählen am Abrechnungstag; offene Wetten am Erfassungsdatum.</p>
+</section>
+<section class="panel"><div class="panel-head"><h2 id="calDayTitle"></h2><strong id="calDayTotal"></strong></div><div class="sub" id="calDayCount"></div><div id="calEntries"></div></section>
+</section>
 <section class="page hidden" id="add">
 <div class="section-title"><h2 id="formTitle">Wette erfassen</h2><button class="text-btn hidden" id="cancelEdit">Abbrechen</button></div>
 <div id="scanBox" class="panel scan-panel">
-<div class="scan-icon">▣</div><h2>Wettschein scannen</h2><p class="sub">Lade einen Screenshot hoch. Die Texterkennung läuft im Browser.</p>
-<button type="button" class="primary" id="chooseScreenshot">Screenshot auswählen</button><input id="screenshot" type="file" accept="image/*" class="hidden">
+<div class="scan-icon">▣</div><h2>Wettschein scannen</h2><p class="sub">Wähle einen oder mehrere Screenshots. Die Texterkennung läuft im Browser.</p>
+<button type="button" class="primary" id="chooseScreenshot">Screenshot(s) auswählen</button><input id="screenshot" type="file" accept="image/*" multiple class="hidden">
 <img id="preview" class="hidden" alt="Ausgewählter Wettschein"/>
 <div class="hidden progress" id="ocrProgress"><div id="ocrBar"></div></div><div id="ocrMessage" class="sub" aria-live="polite"></div>
+<div id="batchPanel" class="batch-panel hidden">
+<div class="batch-top"><strong id="batchIndex"></strong><span id="batchCounts" class="sub"></span></div>
+<div id="batchChecklist" class="batch-checklist" aria-label="Screenshots zur Prüfung"></div>
+<div class="batch-controls"><button type="button" id="batchPrev" class="secondary">‹ Zurück</button><button type="button" id="batchSkip" class="secondary">Überspringen</button><button type="button" id="batchNext" class="secondary">Weiter ›</button></div>
+<p id="batchHelp" class="sub"></p>
+<button type="button" id="batchSave" class="primary wide" disabled>Geprüfte Einträge speichern</button>
+<button type="button" id="batchCancel" class="text-btn">Import abbrechen</button>
+</div>
 <details id="ocrDetails" class="hidden"><summary>Erkannten Text ansehen</summary><textarea id="ocrText" rows="6" placeholder="Erkannter Text"></textarea><button type="button" class="secondary compact" id="parseAgain">Text erneut übernehmen</button></details>
 </div>
-<section class="panel"><div class="panel-head"><h2>Angaben überprüfen</h2><span class="sub">Manuell bearbeitbar</span></div>
+<section class="panel"><div class="panel-head"><h2>Angaben überprüfen</h2><span class="sub" id="formCaption">Manuell bearbeitbar</span></div>
 <form id="betForm" autocomplete="off">
 <label for="provider">Anbieter</label><input id="provider" placeholder="z. B. Betano">
 <div class="form-grid"><div><label for="type">Wettart</label><select id="type"><option value="">Nicht angegeben</option><option>Einzelwette</option><option>Kombiwette</option><option>Systemwette</option></select></div><div><label for="result">Status</label><select id="result"><option value="open">Offen</option><option value="won">Gewonnen</option><option value="lost">Verloren</option><option value="cashout">Cash-out</option><option value="void">Annulliert</option></select></div></div>
@@ -50,6 +71,7 @@
 <div id="actualWrap" class="hidden"><label for="actualPayout">Tatsächliche Auszahlung (€)</label><input id="actualPayout" inputmode="decimal" placeholder="Betrag inkl. Einsatz"><p class="sub">Falls leer, wird bei gewonnen die mögliche Auszahlung (oder Einsatz × Quote) verwendet.</p></div>
 <label for="eventAt">Spieltermin (optional)</label><input id="eventAt" type="datetime-local">
 <label for="createdDate">Erfassungsdatum *</label><input id="createdDate" type="date" required>
+<div id="settledDateWrap" class="hidden"><label for="settledDate">Abrechnungsdatum *</label><input id="settledDate" type="date"></div>
 <div id="formMessage" class="sub" role="status"></div>
 <button class="primary wide" type="submit" id="saveBet">Eintrag speichern</button>
 </form>
@@ -67,7 +89,7 @@
 <div class="section-title"><h2>Einstellungen</h2></div>
 <section class="panel"><h2>Bankroll & Limits</h2><label for="starting">Startbankroll (€)</label><input id="starting" inputmode="decimal" placeholder="0,00"><label for="monthly">Monatliches Verlustlimit (€)</label><input id="monthly" inputmode="decimal" placeholder="0,00"><button id="saveSettings" class="primary wide">Speichern</button></section>
 <section class="panel"><h2>Datensicherung</h2><p id="backupStatus" class="sub"></p><div class="stack"><button id="exportJson" class="secondary">JSON-Backup speichern</button><button id="exportCsv" class="secondary">CSV exportieren</button><button id="importBtn" class="secondary">JSON-Backup laden</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden"><p class="sub">Daten werden lokal in diesem Browser gespeichert. Beim Löschen von Browserdaten können Einträge verloren gehen.</p></section>
-<section class="panel"><h2>Über die App</h2><p class="sub">Version 3.1 · Screenshot-Texterkennung benötigt beim ersten Laden eine Internetverbindung. Bilder werden nicht an einen Wettanbieter oder KI-Dienst übertragen. Die OCR-Bibliothek und Sprachmodelle werden extern geladen.</p><p class="sub">Die App dokumentiert Einträge und platziert keine Wetten. Wenn Verluste dich belasten, findest du Hilfe auf <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a>.</p></section>
+<section class="panel"><h2>Über die App</h2><p class="sub">Version 3.2 · Screenshot-Texterkennung benötigt beim ersten Laden eine Internetverbindung. Bilder werden nicht an einen Wettanbieter oder KI-Dienst übertragen. Die OCR-Bibliothek und Sprachmodelle werden extern geladen.</p><p class="sub">Die App dokumentiert Einträge und platziert keine Wetten. Wenn Verluste dich belasten, findest du Hilfe auf <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a>.</p></section>
 </section>
 </main>
 <nav class="nav" aria-label="Hauptnavigation">
@@ -96,6 +118,6 @@
 <div class="quick-form-actions"><button type="button" id="quickBack" class="secondary">Zurück</button><button type="submit" class="primary">Cash-out speichern</button></div>
 </form>
 </div></dialog>
-<div id="toast" class="hidden" aria-live="polite"></div>
+<div id="toast" class="hidden"><span id="toastMessage" aria-live="polite"></span><button id="toastUndo" type="button" class="hidden">↶ Rückgängig</button></div>
 <script src="./ocr-parser.js"></script><script src="./app.js"></script>
 </body></html>
